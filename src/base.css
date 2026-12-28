@@ -13,13 +13,13 @@
    ========================================================================== */
 
 :root {
-  /* Typography stacks with curated system fallbacks */
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Inter", "Helvetica Neue", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  /* Typography stacks with macOS system fallbacks */
+  --font-sans: "IBM Plex Sans", -apple-system, "SF Pro Text",
+    "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "IBM Plex Serif", "Iowan Old Style", "Charter",
-    "Source Serif 4", "Newsreader", Georgia, ui-serif, serif;
-  --font-mono: "Lilex", "IBM Plex Mono", "SF Mono", "JetBrains Mono",
-    "Fira Code", Menlo, ui-monospace, "Cascadia Mono", Consolas, monospace;
+    Georgia, ui-serif, serif;
+  --font-mono: "Lilex", "IBM Plex Mono", "SF Mono",
+    Menlo, ui-monospace, monospace;
 
   --font-body: {{FONT_BODY}};
   --font-heading: {{FONT_HEADING}};
