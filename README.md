@@ -39,10 +39,15 @@ Both variants include built-in Flexoki `highlight.js` (`.hljs-*`) syntax colors,
 2. Save the `.css` file(s) in a permanent folder on your Mac — `~/Library/Application Support/Marked 2/Custom CSS/` is recommended (Marked 2 links to the file in place, so moving or deleting it later removes it from the style menu).
 3. Open **Marked 2 → Settings → Style**, click **+** under **Custom Styles**, and select `Flexoki.css` (and/or `Flexoki-Serif.css`).
 4. Choose **Flexoki** or **Flexoki Serif** from the Style menu at the bottom-left of any preview window (custom styles also appear under <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>–<kbd>9</kbd>), or set one as your default in **Settings → Style**.
+5. *(Optional)* Install the primary fonts with Homebrew (otherwise the theme falls back cleanly to built-in macOS fonts; see [Fonts & Fallbacks](#fonts--fallbacks)):
+
+   ```sh
+   brew install --cask font-ibm-plex-sans font-ibm-plex-serif font-lilex
+   ```
 
 ### Alternative: Install from a local clone with Make
 
-If you prefer cloning the repository:
+If you prefer installing from a local checkout:
 
 ```sh
 git clone https://github.com/nertzy/marked-flexoki.git
@@ -50,13 +55,7 @@ cd marked-flexoki
 make install
 ```
 
-This copies both stylesheets into `~/Library/Application Support/Marked 2/Custom CSS/`. To also register them via Marked 2's `x-marked://addstyle` URL handler:
-
-```sh
-make register
-```
-
-To remove installed stylesheets later, run `make uninstall`.
+This builds both stylesheets and installs them directly into Marked 2 via its `x-marked://addstyle` URL handler (no manual file copying required). To remove them later, delete them in **Marked 2 → Settings → Style → Custom Styles**.
 
 ### Recommended Marked 2 settings
 
@@ -67,8 +66,12 @@ To remove installed stylesheets later, run `make uninstall`.
 
 Install the primary fonts if you want the exact typography:
 
-- [IBM Plex Sans](https://github.com/IBM/plex) and [IBM Plex Serif](https://github.com/IBM/plex) (Homebrew: `brew install --cask font-ibm-plex-sans font-ibm-plex-serif`)
-- [Lilex](https://github.com/mishamyrt/Lilex) (Homebrew: `brew install --cask font-lilex`)
+- [IBM Plex Sans](https://github.com/IBM/plex) and [IBM Plex Serif](https://github.com/IBM/plex) (`font-ibm-plex-sans`, `font-ibm-plex-serif`)
+- [Lilex](https://github.com/mishamyrt/Lilex) (`font-lilex`)
+
+```sh
+brew install --cask font-ibm-plex-sans font-ibm-plex-serif font-lilex
+```
 
 If any font is not installed, each stack falls back cleanly to built-in macOS fonts:
 
