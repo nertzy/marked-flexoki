@@ -584,7 +584,7 @@ body {
 #wrapper pre {
   margin: 1.25em 0;
   padding: 0.95em 1.15em;
-  background-color: var(--fx-bg-2);
+  background-color: var(--fx-bg-2) !important;
   border: 1px solid var(--fx-ui);
   border-radius: var(--radius-lg);
   overflow-x: auto;
@@ -642,12 +642,13 @@ body {
    Syntax Highlighting (highlight.js / Marked 2 + Rouge/Pygments fallback)
    ========================================================================== */
 
+/* Keep --fx-bg-2 on code.hljs so Marked 2 fixPreBG() copies the alt surface instead of transparent */
 #wrapper .hljs,
 #wrapper pre code.hljs {
   display: block;
   overflow-x: auto;
   padding: 0;
-  background: transparent;
+  background: var(--fx-bg-2);
   color: var(--fx-tx);
 }
 
@@ -938,11 +939,15 @@ body {
    ========================================================================== */
 
 .poetry #wrapper pre {
-  background: transparent;
+  background-color: transparent !important;
   border: 0;
   padding: 0.5em 0 0.5em 1.25em;
   border-left: 2px solid var(--fx-ui-2);
   border-radius: 0;
+}
+
+.poetry #wrapper pre code.hljs {
+  background: transparent;
 }
 
 .poetry #wrapper pre code {

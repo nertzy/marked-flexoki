@@ -12,13 +12,9 @@ All colors come from Steph Ango's canonical Flexoki palette and are checked agai
 | Stylesheet | Prose | Headings & UI | Code | Appearance |
 | :--- | :--- | :--- | :--- | :--- |
 | `styles/Flexoki.css` | IBM Plex Sans | IBM Plex Sans | Lilex | Auto (`prefers-color-scheme` + `body.inverted`) |
-| `styles/Flexoki-Light.css` | IBM Plex Sans | IBM Plex Sans | Lilex | Light (supports `body.inverted`) |
-| `styles/Flexoki-Dark.css` | IBM Plex Sans | IBM Plex Sans | Lilex | Dark |
 | `styles/Flexoki-Serif.css` | IBM Plex Serif | IBM Plex Sans | Lilex | Auto (`prefers-color-scheme` + `body.inverted`) |
-| `styles/Flexoki-Serif-Light.css` | IBM Plex Serif | IBM Plex Sans | Lilex | Light (supports `body.inverted`) |
-| `styles/Flexoki-Serif-Dark.css` | IBM Plex Serif | IBM Plex Sans | Lilex | Dark |
 
-All variants include built-in Flexoki `highlight.js` (`.hljs-*`) syntax colors, Marked 2 poetry mode, footnotes, task lists, TOC blocks, CriticMarkup, and crisp light-ink `@media print` styles for PDF export.
+Both variants include built-in Flexoki `highlight.js` (`.hljs-*`) syntax colors, Marked 2 poetry mode, footnotes, task lists, TOC blocks, CriticMarkup, and crisp light-ink `@media print` styles for PDF export.
 
 ## Previews
 
@@ -44,7 +40,7 @@ cd marked-flexoki
 make install
 ```
 
-This copies all six stylesheets into `~/Library/Application Support/Marked 2/Custom CSS/`.
+This copies both stylesheets into `~/Library/Application Support/Marked 2/Custom CSS/`.
 
 To register them automatically via Marked 2's URL handler:
 
@@ -52,12 +48,12 @@ To register them automatically via Marked 2's URL handler:
 make register
 ```
 
-Or add any `.css` file manually in **Marked 2 → Settings → Style → Custom Styles (+)**.
+Or add either `.css` file manually in **Marked 2 → Settings → Style → Custom Styles (+)**.
 
 ### Recommended Marked 2 settings
 
-- **Dark mode:** `Flexoki.css` and `Flexoki-Serif.css` follow macOS Appearance automatically and also switch to Flexoki Dark when you toggle **Preview → Dark Mode** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>).
-- **Syntax highlighting:** Marked 2's built-in syntax stylesheets load alongside custom CSS. If a built-in syntax theme overrides colors, choose a minimal syntax style or disable **Settings → Style → Syntax Highlighting → Theme** overrides as needed; Flexoki `.hljs-*` rules are scoped under `#wrapper` to take precedence cleanly.
+- **Dark mode:** Both `Flexoki.css` and `Flexoki-Serif.css` follow macOS Appearance automatically and switch to Flexoki Dark when you toggle **Preview → Dark Mode** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>).
+- **Syntax highlighting:** Marked 2's built-in syntax stylesheets load alongside custom CSS. Flexoki `.hljs-*` rules are scoped under `#wrapper` and preserve the Flexoki `bg-2` code block surface even when Marked 2 applies its built-in highlight theme.
 
 ## Fonts & Fallbacks
 

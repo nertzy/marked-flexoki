@@ -1,5 +1,5 @@
 PREFIX ?= $(HOME)/Library/Application Support/Marked 2/Custom CSS
-STYLES := Flexoki.css Flexoki-Light.css Flexoki-Dark.css Flexoki-Serif.css Flexoki-Serif-Light.css Flexoki-Serif-Dark.css
+STYLES := Flexoki.css Flexoki-Serif.css
 
 .PHONY: all build check test lint install register uninstall
 
