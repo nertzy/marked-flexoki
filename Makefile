@@ -15,7 +15,7 @@ test: check
 
 lint:
 	@if command -v markdownlint-cli2 >/dev/null; then markdownlint-cli2 "**/*.md"; else echo "markdownlint-cli2 not installed; skipping"; fi
-	@if command -v jactionlint >/dev/null; then jactionlint; else echo "jactionlint not installed; skipping"; fi
+	@if command -v arbitre >/dev/null; then arbitre --strict-exit; else echo "arbitre not installed; skipping"; fi
 
 install: build
 	@for f in $(STYLES); do \
