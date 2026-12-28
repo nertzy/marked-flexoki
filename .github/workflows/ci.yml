@@ -35,10 +35,12 @@ jobs:
         with:
           globs: "**/*.md"
 
-  actionlint:
+  arbitre:
     name: Workflow lint
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/jactionlint@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
+      - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
+        with:
+          strict-exit: true

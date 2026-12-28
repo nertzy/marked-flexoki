@@ -14,7 +14,7 @@ See [Contributing](CONTRIBUTING.md).
 
 - `make build` — regenerate `styles/*.css` from `src/base.css` and `script/build.rb`.
 - `make check` — run `script/build.rb --check` and `test/verify_styles.rb`.
-- `make lint` — run `markdownlint-cli2` and `jactionlint` when installed.
+- `make lint` — run `markdownlint-cli2` and `arbitre` when installed.
 
 ## Rules
 
