@@ -4,7 +4,7 @@ Thanks for helping improve `marked-flexoki`.
 
 ## Source of truth
 
-All six stylesheets under `styles/` are generated from `src/base.css` by `script/build.rb`. Edit `src/base.css` or `script/build.rb`, then regenerate:
+Both stylesheets under `styles/` (`Flexoki.css` and `Flexoki-Serif.css`) are generated from `src/base.css` by `script/build.rb`. Edit `src/base.css` or `script/build.rb`, then regenerate:
 
 ```sh
 make build

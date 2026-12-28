@@ -108,34 +108,6 @@ AUTO_EXTRA = <<~CSS.chomp
   }
 CSS
 
-LIGHT_EXTRA = <<~CSS.chomp
-  /* Marked 2 Preview Dark Mode (Option-Command-I) */
-  @media screen {
-    :root:has(body.inverted),
-    body.inverted {
-      color-scheme: dark;
-  #{indent(DARK_VARS, 4)}
-    }
-
-    body.inverted,
-    body.inverted #wrapper {
-      background-color: var(--fx-bg);
-      color: var(--fx-tx);
-    }
-  }
-CSS
-
-DARK_EXTRA = <<~CSS.chomp
-  /* Ensure Marked 2 Preview Dark Mode keeps the Flexoki Dark palette */
-  @media screen {
-    body.inverted,
-    body.inverted #wrapper {
-      background-color: var(--fx-bg);
-      color: var(--fx-tx);
-    }
-  }
-CSS
-
 VARIANTS = [
   {
     file: "Flexoki.css",
@@ -150,30 +122,6 @@ VARIANTS = [
     extra_blocks: AUTO_EXTRA
   },
   {
-    file: "Flexoki-Light.css",
-    title: "Flexoki Light",
-    description: "Flexoki light theme using IBM Plex Sans and Lilex.",
-    font_body: "var(--font-sans)",
-    font_heading: "var(--font-sans)",
-    body_font_size: "1rem",
-    body_line_height: "1.65",
-    color_scheme: "light",
-    default_vars: LIGHT_VARS,
-    extra_blocks: LIGHT_EXTRA
-  },
-  {
-    file: "Flexoki-Dark.css",
-    title: "Flexoki Dark",
-    description: "Flexoki dark theme using IBM Plex Sans and Lilex.",
-    font_body: "var(--font-sans)",
-    font_heading: "var(--font-sans)",
-    body_font_size: "1rem",
-    body_line_height: "1.65",
-    color_scheme: "dark",
-    default_vars: DARK_VARS,
-    extra_blocks: DARK_EXTRA
-  },
-  {
     file: "Flexoki-Serif.css",
     title: "Flexoki Serif",
     description: "Flexoki light and dark theme (auto) using IBM Plex Serif, IBM Plex Sans, and Lilex.",
@@ -184,30 +132,6 @@ VARIANTS = [
     color_scheme: "light dark",
     default_vars: LIGHT_VARS,
     extra_blocks: AUTO_EXTRA
-  },
-  {
-    file: "Flexoki-Serif-Light.css",
-    title: "Flexoki Serif Light",
-    description: "Flexoki light theme using IBM Plex Serif, IBM Plex Sans, and Lilex.",
-    font_body: "var(--font-serif)",
-    font_heading: "var(--font-sans)",
-    body_font_size: "1.05rem",
-    body_line_height: "1.7",
-    color_scheme: "light",
-    default_vars: LIGHT_VARS,
-    extra_blocks: LIGHT_EXTRA
-  },
-  {
-    file: "Flexoki-Serif-Dark.css",
-    title: "Flexoki Serif Dark",
-    description: "Flexoki dark theme using IBM Plex Serif, IBM Plex Sans, and Lilex.",
-    font_body: "var(--font-serif)",
-    font_heading: "var(--font-sans)",
-    body_font_size: "1.05rem",
-    body_line_height: "1.7",
-    color_scheme: "dark",
-    default_vars: DARK_VARS,
-    extra_blocks: DARK_EXTRA
   }
 ].freeze
 

@@ -7,12 +7,8 @@ ROOT = File.expand_path("..", __dir__)
 STYLES_DIR = File.join(ROOT, "styles")
 
 EXPECTED_FILES = {
-  "Flexoki.css" => { auto: true, default: :light, serif: false },
-  "Flexoki-Light.css" => { auto: false, default: :light, serif: false },
-  "Flexoki-Dark.css" => { auto: false, default: :dark, serif: false },
-  "Flexoki-Serif.css" => { auto: true, default: :light, serif: true },
-  "Flexoki-Serif-Light.css" => { auto: false, default: :light, serif: true },
-  "Flexoki-Serif-Dark.css" => { auto: false, default: :dark, serif: true }
+  "Flexoki.css" => { serif: false },
+  "Flexoki-Serif.css" => { serif: true }
 }.freeze
 
 CANONICAL_FLEXOKI = %w[
@@ -46,9 +42,16 @@ def contrast_ratio(a, b)
   (l1 + 0.05) / (l2 + 0.05)
 end
 
-# 1. Verify build output is fresh
+# 1. Verify build output is fresh and contains only the expected stylesheets
 stdout, stderr, status = Open3.capture3("ruby", File.join(ROOT, "script", "build.rb"), "--check")
 assert(status.success?, "build.rb --check failed: #{stdout} #{stderr}", failures)
+
+actual_files = Dir.glob(File.join(STYLES_DIR, "*.css")).map { |p| File.basename(p) }.sort
+assert(
+  actual_files == EXPECTED_FILES.keys.sort,
+  "Unexpected stylesheet set in styles/: expected #{EXPECTED_FILES.keys.sort.join(", ")}, got #{actual_files.join(", ")}",
+  failures
+)
 
 # 2. Verify each stylesheet
 EXPECTED_FILES.each do |file, meta|
@@ -98,15 +101,21 @@ EXPECTED_FILES.each do |file, meta|
     assert(css.include?(selector), "#{file}: missing Marked 2 selector #{selector}", failures)
   end
 
-  # Auto vs pinned color-scheme
-  if meta[:auto]
-    assert(css.include?("prefers-color-scheme: dark"), "#{file}: auto variant missing prefers-color-scheme: dark", failures)
-    assert(css.include?("color-scheme: light dark;"), "#{file}: auto variant missing color-scheme: light dark", failures)
-  else
-    assert(!css.include?("prefers-color-scheme: dark"), "#{file}: pinned variant should not use prefers-color-scheme: dark", failures)
-    expected_scheme = meta[:default] == :dark ? "color-scheme: dark;" : "color-scheme: light;"
-    assert(css.include?(expected_scheme), "#{file}: pinned variant missing #{expected_scheme}", failures)
-  end
+  # Auto color-scheme support (system appearance + Marked 2 Preview Dark Mode)
+  assert(css.include?("prefers-color-scheme: dark"), "#{file}: missing prefers-color-scheme: dark", failures)
+  assert(css.include?("color-scheme: light dark;"), "#{file}: missing color-scheme: light dark", failures)
+
+  # Preserve --fx-bg-2 on fenced code blocks against Marked 2 fixPreBG()
+  assert(
+    css.match?(/#wrapper pre\s*\{[^}]*background-color:\s*var\(--fx-bg-2\)\s*!important;/m),
+    "#{file}: #wrapper pre must enforce background-color: var(--fx-bg-2) !important against Marked 2 fixPreBG()",
+    failures
+  )
+  assert(
+    css.match?(/#wrapper \.hljs,\s*#wrapper pre code\.hljs\s*\{[^}]*background:\s*var\(--fx-bg-2\);/m),
+    "#{file}: #wrapper pre code.hljs must use background: var(--fx-bg-2) so Marked 2 fixPreBG() does not copy transparent",
+    failures
+  )
 
   # Canonical Flexoki hex check
   hexes = css.scan(/#[0-9A-Fa-f]{6}\b/).map(&:upcase).uniq
@@ -115,25 +124,35 @@ EXPECTED_FILES.each do |file, meta|
 end
 
 # 3. Verify WCAG AA contrast (>= 4.5:1) for light and dark semantic palettes
-def resolve_vars(css)
+def parse_primitives(css)
   primitives = {}
   css.scan(/(--flexoki-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{6});/) do |k, v|
     primitives[k] = v.upcase
   end
+  primitives
+end
+
+def resolve_vars(block, primitives)
   semantic = {}
-  css.scan(/(--fx-[a-z0-9-]+):\s*var\((--flexoki-[a-z0-9-]+)\);/) do |k, ref|
+  block.scan(/(--fx-[a-z0-9-]+):\s*var\((--flexoki-[a-z0-9-]+)\);/) do |k, ref|
     semantic[k] = primitives.fetch(ref)
   end
   semantic
 end
 
+flexoki_css = File.read(File.join(STYLES_DIR, "Flexoki.css"))
+primitives = parse_primitives(flexoki_css)
+light_block = flexoki_css.split("@media screen and (prefers-color-scheme: dark)").first
+dark_block = flexoki_css[/\@media screen and \(prefers-color-scheme: dark\)\s*\{.*?\n\}/m]
+assert(dark_block, "Flexoki.css: could not locate prefers-color-scheme: dark block", failures)
+
 [
-  ["Light", "Flexoki-Light.css"],
-  ["Dark", "Flexoki-Dark.css"]
-].each do |label, file|
-  # Only read the :root block before EXTRA_THEME_BLOCKS so Light doesn't pick up body.inverted Dark vars
-  root_block = File.read(File.join(STYLES_DIR, file)).split("/* Marked 2 Preview Dark Mode").first
-  vars = resolve_vars(root_block)
+  ["Light", light_block],
+  ["Dark", dark_block]
+].each do |label, block|
+  next unless block
+
+  vars = resolve_vars(block, primitives)
   bg = vars.fetch("--fx-bg")
   bg2 = vars.fetch("--fx-bg-2")
 
@@ -159,7 +178,7 @@ end
 end
 
 if failures.empty?
-  puts "PASS: Verified #{EXPECTED_FILES.size} stylesheets (structure, fallbacks, Marked 2 hooks, Flexoki hexes, WCAG AA contrast)."
+  puts "PASS: Verified #{EXPECTED_FILES.size} stylesheets (structure, fallbacks, Marked 2 hooks, code-block surface, Flexoki hexes, WCAG AA contrast)."
 else
   warn "FAIL (#{failures.size}):"
   failures.each { |f| warn "  - #{f}" }
