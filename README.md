@@ -1,9 +1,10 @@
 # Marked Flexoki
 
 [![CI](https://github.com/nertzy/marked-flexoki/actions/workflows/ci.yml/badge.svg)](https://github.com/nertzy/marked-flexoki/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/nertzy/marked-flexoki)](https://github.com/nertzy/marked-flexoki/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Flexoki](https://stephango.com/flexoki) light and dark custom CSS themes for [Marked 2](https://marked2app.com), set in **IBM Plex** and **Lilex** with curated system font fallbacks.
+[Flexoki](https://stephango.com/flexoki) light and dark custom CSS themes for [Marked 2](https://marked2app.com), set in **IBM Plex** and **Lilex** with macOS system font fallbacks.
 
 All colors come from Steph Ango's canonical Flexoki palette and are checked against WCAG AA contrast (>= 4.5:1) for prose, links, tables, and syntax-highlighted code.
 
@@ -32,7 +33,16 @@ Both variants include built-in Flexoki `highlight.js` (`.hljs-*`) syntax colors,
 
 ## Installation
 
-### Copy and register with Make
+### Download from GitHub Releases (recommended)
+
+1. Download `Flexoki.css` and/or `Flexoki-Serif.css` from the [latest release](https://github.com/nertzy/marked-flexoki/releases/latest) (or open either file under [`styles/`](styles/) and save the raw CSS).
+2. Save the `.css` file(s) in a permanent folder on your Mac — `~/Library/Application Support/Marked 2/Custom CSS/` is recommended (Marked 2 links to the file in place, so moving or deleting it later removes it from the style menu).
+3. Open **Marked 2 → Settings → Style**, click **+** under **Custom Styles**, and select `Flexoki.css` (and/or `Flexoki-Serif.css`).
+4. Choose **Flexoki** or **Flexoki Serif** from the Style menu at the bottom-left of any preview window (custom styles also appear under <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>–<kbd>9</kbd>), or set one as your default in **Settings → Style**.
+
+### Alternative: Install from a local clone with Make
+
+If you prefer cloning the repository:
 
 ```sh
 git clone https://github.com/nertzy/marked-flexoki.git
@@ -40,15 +50,13 @@ cd marked-flexoki
 make install
 ```
 
-This copies both stylesheets into `~/Library/Application Support/Marked 2/Custom CSS/`.
-
-To register them automatically via Marked 2's URL handler:
+This copies both stylesheets into `~/Library/Application Support/Marked 2/Custom CSS/`. To also register them via Marked 2's `x-marked://addstyle` URL handler:
 
 ```sh
 make register
 ```
 
-Or add either `.css` file manually in **Marked 2 → Settings → Style → Custom Styles (+)**.
+To remove installed stylesheets later, run `make uninstall`.
 
 ### Recommended Marked 2 settings
 
@@ -62,11 +70,11 @@ Install the primary fonts if you want the exact typography:
 - [IBM Plex Sans](https://github.com/IBM/plex) and [IBM Plex Serif](https://github.com/IBM/plex) (Homebrew: `brew install --cask font-ibm-plex-sans font-ibm-plex-serif`)
 - [Lilex](https://github.com/mishamyrt/Lilex) (Homebrew: `brew install --cask font-lilex`)
 
-If any font is not installed, each stack falls back cleanly to standard macOS and cross-platform equivalents:
+If any font is not installed, each stack falls back cleanly to built-in macOS fonts:
 
-- **Sans:** `IBM Plex Sans` → `-apple-system`, `SF Pro Text`, `Inter`, `Helvetica Neue`, `Segoe UI`, `ui-sans-serif`, `system-ui`, `sans-serif`
-- **Serif:** `IBM Plex Serif` → `Iowan Old Style`, `Charter`, `Source Serif 4`, `Newsreader`, `Georgia`, `ui-serif`, `serif`
-- **Monospace:** `Lilex` → `IBM Plex Mono`, `SF Mono`, `JetBrains Mono`, `Fira Code`, `Menlo`, `ui-monospace`, `Cascadia Mono`, `Consolas`, `monospace`
+- **Sans:** `IBM Plex Sans` → `-apple-system`, `SF Pro Text`, `Helvetica Neue`, `ui-sans-serif`, `system-ui`, `sans-serif`
+- **Serif:** `IBM Plex Serif` → `Iowan Old Style`, `Charter`, `Georgia`, `ui-serif`, `serif`
+- **Monospace:** `Lilex` → `IBM Plex Mono`, `SF Mono`, `Menlo`, `ui-monospace`, `monospace`
 
 ## Development
 

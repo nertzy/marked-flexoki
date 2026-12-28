@@ -1,5 +1,6 @@
 PREFIX ?= $(HOME)/Library/Application Support/Marked 2/Custom CSS
 STYLES := Flexoki.css Flexoki-Serif.css
+LEGACY_STYLES := Flexoki-Light.css Flexoki-Dark.css Flexoki-Serif-Light.css Flexoki-Serif-Dark.css
 
 .PHONY: all build check test lint install register uninstall
 
@@ -35,7 +36,7 @@ register: install
 	@echo "Sent x-marked://addstyle registration requests to Marked 2."
 
 uninstall:
-	for f in $(STYLES); do \
+	for f in $(STYLES) $(LEGACY_STYLES); do \
 		rm -f "$(PREFIX)/$$f"; \
 	done
 	@echo "Removed Flexoki stylesheets from $(PREFIX)"

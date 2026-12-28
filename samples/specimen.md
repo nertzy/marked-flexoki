@@ -6,7 +6,7 @@ Flexoki is an inky color scheme inspired by analog printing inks and warm shades
 
 ## Typography & Code
 
-Prose uses **IBM Plex Sans** (or **IBM Plex Serif** in the serif variant) with curated system fallbacks. Code blocks use **Lilex** with contextual ligatures (`->`, `=>`, `!==`, `>=`) and fall back gracefully to **IBM Plex Mono**, **SF Mono**, and **Menlo**.
+Prose uses **IBM Plex Sans** (or **IBM Plex Serif** in the serif variant) with macOS system fallbacks. Code blocks use **Lilex** with contextual ligatures (`->`, `=>`, `!==`, `>=`) and fall back gracefully to **IBM Plex Mono**, **SF Mono**, and **Menlo**.
 
 ```ruby
 # Flexoki syntax highlighting specimen
