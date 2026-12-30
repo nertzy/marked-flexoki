@@ -105,6 +105,14 @@ EXPECTED_FILES.each do |file, meta|
   assert(css.include?("prefers-color-scheme: dark"), "#{file}: missing prefers-color-scheme: dark", failures)
   assert(css.include?("color-scheme: light dark;"), "#{file}: missing color-scheme: light dark", failures)
 
+  # Defer column width to Marked 2 (window width / Limit text width setting)
+  screen_css = css.split("@media print").first
+  assert(
+    !screen_css.match?(/^#wrapper\s*\{[^}]*max-width:/m),
+    "#{file}: #wrapper must not hardcode max-width (defer to Marked 2 Limit text width)",
+    failures
+  )
+
   # Preserve --fx-bg-2 on fenced code blocks against Marked 2 fixPreBG()
   assert(
     css.match?(/#wrapper pre\s*\{[^}]*background-color:\s*var\(--fx-bg-2\)\s*!important;/m),
